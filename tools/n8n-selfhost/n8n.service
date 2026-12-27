@@ -1,0 +1,25 @@
+[Unit]
+Description=n8n workflow automation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root
+Environment=PATH=/root/.hermes/tools/node-v22.24.0-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=N8N_PORT=5678
+Environment=N8N_HOST=100.101.163.38
+Environment=N8N_PROTOCOL=http
+Environment=N8N_SECURE_COOKIE=false
+Environment=N8N_USER_FOLDER=/root/.n8n
+Environment=N8N_DIAGNOSTICS_ENABLED=false
+Environment=GENERIC_TIMEZONE=Asia/Jakarta
+Environment=TZ=Asia/Jakarta
+Environment=WEBHOOK_URL=https://vps-hermes-1.tail7ffbc2.ts.net:8443/
+ExecStart=/root/.hermes/tools/node-v22.24.0-linux-x64/bin/n8n start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
